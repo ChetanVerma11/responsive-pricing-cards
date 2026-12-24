@@ -1,0 +1,433 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: #f8f9fc;
+    color: #182033;
+}
+
+/* Navbar */
+
+.navbar {
+    height: 80px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 8%;
+    background: #ffffff;
+    border-bottom: 1px solid #edf0f5;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: 800;
+    color: #182033;
+    text-decoration: none;
+    letter-spacing: -1px;
+}
+
+.logo span {
+    color: #6956e8;
+}
+
+.navbar nav {
+    display: flex;
+    gap: 35px;
+}
+
+.navbar nav a {
+    text-decoration: none;
+    color: #647084;
+    font-size: 14px;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+.navbar nav a:hover {
+    color: #6956e8;
+}
+
+.nav-btn {
+    text-decoration: none;
+    background: #6956e8;
+    color: white;
+    padding: 12px 22px;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.nav-btn:hover {
+    background: #5140c7;
+    transform: translateY(-2px);
+}
+
+/* Hero Section */
+
+.hero {
+    text-align: center;
+    padding: 85px 6% 80px;
+}
+
+.tag {
+    display: inline-block;
+    color: #6956e8;
+    background: #eeebff;
+    padding: 9px 16px;
+    border-radius: 30px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.hero h1 {
+    font-size: clamp(34px, 5vw, 55px);
+    line-height: 1.2;
+    margin-top: 25px;
+    font-weight: 800;
+    letter-spacing: -2px;
+}
+
+.hero h1 span {
+    color: #6956e8;
+}
+
+.subtitle {
+    color: #7a8495;
+    font-size: 15px;
+    line-height: 1.8;
+    max-width: 550px;
+    margin: 20px auto 30px;
+}
+
+/* Billing Toggle */
+
+.billing {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 55px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #8b93a2;
+}
+
+.billing span.active {
+    color: #182033;
+}
+
+.switch {
+    width: 52px;
+    height: 28px;
+    position: relative;
+    display: inline-block;
+}
+
+.switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.slider {
+    position: absolute;
+    inset: 0;
+    background: #6956e8;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.slider::before {
+    content: "";
+    position: absolute;
+    height: 20px;
+    width: 20px;
+    left: 4px;
+    bottom: 4px;
+    background: white;
+    border-radius: 50%;
+    transition: 0.3s;
+}
+
+.switch input:checked + .slider::before {
+    transform: translateX(24px);
+}
+
+.save-badge {
+    background: #e4f7ec;
+    color: #159453;
+    padding: 7px 11px;
+    border-radius: 20px;
+    font-size: 11px;
+}
+
+/* Pricing Cards */
+
+.pricing-container {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    max-width: 1100px;
+    margin: auto;
+    gap: 25px;
+    align-items: stretch;
+}
+
+.pricing-card {
+    background: white;
+    padding: 35px 28px;
+    border: 1px solid #e8ebf2;
+    border-radius: 14px;
+    text-align: left;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.35s ease,
+                box-shadow 0.35s ease,
+                border-color 0.35s ease;
+}
+
+.pricing-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 45px rgba(36, 42, 75, 0.10);
+    border-color: #bcb2ff;
+}
+
+.pricing-card.popular {
+    border: 2px solid #6956e8;
+}
+
+/* Ribbon */
+
+.ribbon {
+    position: absolute;
+    top: 17px;
+    right: -35px;
+    width: 135px;
+    text-align: center;
+    background: #6956e8;
+    color: white;
+    padding: 7px 0;
+    font-size: 9px;
+    font-weight: 700;
+    transform: rotate(45deg);
+}
+
+.ribbon.best {
+    background: #159453;
+}
+
+/* Plan Content */
+
+.plan-icon {
+    width: 43px;
+    height: 43px;
+    background: #eeebff;
+    color: #6956e8;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 25px;
+    border-radius: 10px;
+    margin-bottom: 23px;
+}
+
+.pricing-card h3 {
+    font-size: 21px;
+    margin-bottom: 10px;
+}
+
+.plan-desc {
+    color: #8b93a2;
+    font-size: 12px;
+    line-height: 1.7;
+    min-height: 42px;
+}
+
+.price {
+    display: flex;
+    align-items: baseline;
+    margin-top: 25px;
+    color: #182033;
+}
+
+.currency {
+    font-size: 19px;
+    font-weight: 600;
+}
+
+.amount {
+    font-size: 39px;
+    font-weight: 800;
+    letter-spacing: -2px;
+    transition: opacity 0.2s;
+}
+
+.period {
+    color: #8b93a2;
+    font-size: 12px;
+    margin-left: 5px;
+}
+
+.billing-info {
+    font-size: 11px;
+    color: #9aa2b1;
+    margin-top: 5px;
+}
+
+/* Buttons */
+
+.plan-btn {
+    display: block;
+    text-align: center;
+    text-decoration: none;
+    padding: 14px;
+    margin-top: 27px;
+    border: 1px solid #dfe2ea;
+    border-radius: 7px;
+    color: #182033;
+    font-size: 12px;
+    font-weight: 700;
+    transition: 0.3s;
+}
+
+.plan-btn:hover {
+    background: #eeebff;
+    color: #6956e8;
+    border-color: #6956e8;
+}
+
+.plan-btn.primary {
+    background: #6956e8;
+    color: white;
+    border-color: #6956e8;
+}
+
+.plan-btn.primary:hover {
+    background: #5140c7;
+}
+
+/* Features */
+
+.features {
+    border-top: 1px solid #edf0f5;
+    margin-top: 28px;
+    padding-top: 23px;
+}
+
+.features p {
+    font-size: 12px;
+    color: #596477;
+    margin-bottom: 18px;
+}
+
+.features .disabled {
+    color: #b8bec9;
+}
+
+/* Extra Sections */
+
+.extra-section,
+.contact-section {
+    text-align: center;
+    padding: 65px 20px;
+}
+
+.extra-section h2,
+.contact-section h2 {
+    font-size: 28px;
+    margin-bottom: 15px;
+}
+
+.extra-section p,
+.contact-section p {
+    color: #7a8495;
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+footer {
+    display: flex;
+    justify-content: space-between;
+    padding: 25px 8%;
+    background: #ffffff;
+    border-top: 1px solid #edf0f5;
+    color: #8992a1;
+    font-size: 12px;
+}
+
+/* Responsive Design */
+
+@media (max-width: 900px) {
+    .pricing-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        max-width: 750px;
+    }
+}
+
+@media (max-width: 600px) {
+    .navbar {
+        height: auto;
+        padding: 20px 5%;
+        flex-wrap: wrap;
+        gap: 18px;
+    }
+
+    .navbar nav {
+        order: 3;
+        width: 100%;
+        justify-content: center;
+        gap: 22px;
+    }
+
+    .navbar nav a {
+        font-size: 12px;
+    }
+
+    .nav-btn {
+        padding: 10px 14px;
+        font-size: 11px;
+    }
+
+    .hero {
+        padding: 60px 5% 50px;
+    }
+
+    .hero h1 {
+        letter-spacing: -1px;
+    }
+
+    .subtitle {
+        font-size: 13px;
+    }
+
+    .billing {
+        gap: 9px;
+        margin-bottom: 35px;
+    }
+
+    .pricing-container {
+        grid-template-columns: 1fr;
+        max-width: 380px;
+    }
+
+    .pricing-card {
+        padding: 30px 24px;
+    }
+
+    footer {
+        flex-direction: column;
+        text-align: center;
+        gap: 10px;
+    }
+}
